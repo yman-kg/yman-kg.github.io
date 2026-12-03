@@ -99,8 +99,8 @@ dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
     <h1 style="font-size:26px;margin-bottom:16px">Вход в админку</h1>
     <div class="panel">
       <p class="hint" style="margin:0">Админка сохраняет изменения прямо в ваш репозиторий на GitHub. Для входа нужен личный ключ доступа (token). Он хранится только в этом браузере.</p>
-      <label>Пользователь GitHub<input id="owner" value="Imash312" autocomplete="username"></label>
-      <label>Репозиторий<input id="repo" value="imash312.github.io"></label>
+      <label>Пользователь GitHub<input id="owner" value="yman-kg" autocomplete="username"></label>
+      <label>Репозиторий<input id="repo" value="yman-kg.github.io"></label>
       <label>Ключ доступа (token)<input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
       <div class="err" id="loginErr" role="alert"></div>
       <button class="btn" type="button" id="loginBtn">Войти</button>
@@ -109,7 +109,7 @@ dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
         <ol style="margin-top:10px">
           <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
           <li><b>Token name</b>: «Портфолио админка». <b>Expiration</b>: срок по желанию.</li>
-          <li><b>Repository access</b> → <b>Only select repositories</b> → выберите <b>imash312.github.io</b>.</li>
+          <li><b>Repository access</b> → <b>Only select repositories</b> → выберите <b>yman-kg.github.io</b>.</li>
           <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> → <b>Read and write</b>.</li>
           <li>Нажмите <b>Generate token</b>, скопируйте ключ и вставьте сюда.</li>
         </ol>
@@ -246,7 +246,7 @@ $('#loginBtn').onclick=login;
 $('#token').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 $('#logoutBtn').onclick=async()=>{if(dirty&&!await confirmBox('Есть несохранённые изменения. Всё равно выйти?'))return;try{localStorage.removeItem('pf_admin')}catch(e){}location.reload()};
 if(location.hash==='#demo'){fetch(DATA_PATH+'?t='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;$('#login').hidden=true;$('#editor').hidden=false;$('#saveBtn').hidden=false;setDirty(false);$('#status').textContent='Демо-режим: сохранение отключено';renderAll();$('#saveBtn').onclick=()=>toast('В демо-режиме сохранение отключено. Войдите с ключом.',true)})}
-else{const saved=loadStore();if(saved){CFG={...CFG,...saved};$('#owner').value=CFG.owner;$('#repo').value=CFG.repo;if(CFG.token){$('#token').placeholder='Ключ сохранён в этом браузере';login()}}}
+else{const saved=loadStore();if(saved){CFG={...CFG,...saved};if(/^imash312$/i.test(CFG.owner)){CFG.owner='yman-kg';if(/^imash312\.github\.io$/i.test(CFG.repo))CFG.repo='yman-kg.github.io';store()}$('#owner').value=CFG.owner;$('#repo').value=CFG.repo;if(CFG.token){$('#token').placeholder='Ключ сохранён в этом браузере';login()}}}
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==t.dataset.tab)});
